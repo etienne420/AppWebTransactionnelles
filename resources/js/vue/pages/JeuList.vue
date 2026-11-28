@@ -35,5 +35,6 @@ onMounted(() => loadJeux());
             </RouterLink>
         </li>
     </ul>
+    <a href="/">Retour au menu</a>
 
 </template>
