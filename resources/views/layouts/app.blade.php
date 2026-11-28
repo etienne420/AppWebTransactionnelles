@@ -18,6 +18,8 @@
             <option value="en" @selected(app()->getLocale() === 'en')>{{ __('interface.english') }}</option>
         </select>
         <button type="submit">{{ __('interface.apply') }}</button>
+
+<a href="{{ route('spa') }}">{{ __('interface.explore_games') }}</a>
     </form>
 
     @auth
