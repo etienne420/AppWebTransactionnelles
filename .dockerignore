@@ -13,3 +13,4 @@ storage/framework/testing
 storage/framework/sessions/*
 storage/framework/views/*
 storage/framework/cache/data/*
+public/build

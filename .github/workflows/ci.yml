@@ -30,3 +30,11 @@ jobs:
           -e MAIL_MAILER=array
           application-laravel:${{ github.sha }}
           sh -c "touch .env && php artisan test --testsuite=${{ matrix.suite }}"
+
+      - name: Compiler l'interface Vue
+        run: >-
+          docker run --rm
+          --volume "${{ github.workspace }}:/workspace"
+          --workdir /workspace
+          node:26-alpine
+          sh -c "npm ci && npm run build"

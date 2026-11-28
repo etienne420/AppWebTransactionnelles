@@ -48,4 +48,5 @@ return [
     'name' => 'Nom',
     'email' => 'Courriel',
     'role' => 'Rôle',
+    'explore_games' => 'Explorer les jeux',
 ];

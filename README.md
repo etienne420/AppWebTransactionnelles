@@ -77,4 +77,28 @@ La base enregistrait le role `joueur` au lieu de `member`. L'ancienne migration 
 - j'ai relancé la suite complète ( les 49 tests) en local et dans GitHub Actions : tt est vert.
 
 
+## Interface Vue (SPA)
+
+Une partie de l'interface est construite avec Vue. Elle utilise l'API REST (`/api/jeux`) pour afficher la liste des jeux et le détail d'un jeu.
+
+- **Adresse :** http://localhost:8080/app
+- **Pages :** `/app` (liste des jeux) et `/app/jeux/{id}` (détail d'un jeu)
+- **États gérés :** chargement, liste vide et erreur (par exemple, un jeu introuvable)
+- Toutes les adresses `/app/...` renvoient la vue `spa.blade.php` : la page fonctionne aussi après un refresh
+
+### Compiler l'interface
+
+```bash
+docker compose run --rm node npm install
+docker compose run --rm node npm run build
+```
+
+Les fichiers compilés sont générés dans `public/build/` (non versionné).
+Le code source se trouve dans `resources/js/vue/`.
+
+### Intégration continue
+
+Le workflow GitHub Actions (`.github/workflows/ci.yml`) compile l'interface Vue (`npm ci && npm run build`) en plus d'exécuter les suites de tests Laravel Unit et Feature.
+
+
 
