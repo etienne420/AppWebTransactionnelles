@@ -44,21 +44,22 @@ class JeuController extends Controller
      * Store a newly created resource in storage.
      */
 
-    public function store(EnregistrerJeuRequest $request): RedirectResponse
+        public function store(EnregistrerJeuRequest $request): RedirectResponse
     {
+        $uploadDisk = (string) config('filesystems.uploads', 'public');
+
         $data = $request->safe()->except('image');
-        $path = $request->file('image')?->store('jeux', 'public');
+        $path = $request->file('image')?->store('jeux', $uploadDisk);
 
         try {
             $jeu = Jeu::create([
                 ...$data,
                 'image_path' => $path,
-                'published_at' => now(),
                 'user_id' => $request->user()->id,
             ]);
         } catch (Throwable $exception) {
             if ($path) {
-                Storage::disk('public')->delete($path);
+                Storage::disk($uploadDisk)->delete($path);
             }
 
             throw $exception;
@@ -67,7 +68,6 @@ class JeuController extends Controller
         return redirect()->route('jeux.index')
             ->with('status', 'Jeu ajouté.');
     }
-
 
     public function show(Request $request, Jeu $jeu): View
     {
@@ -87,16 +87,18 @@ class JeuController extends Controller
         return view('jeux.edit', compact('jeu'));
     }
 
-
     /**
      * Update the specified resource in storage.
      */
+
     public function update(EnregistrerJeuRequest $request, Jeu $jeu): RedirectResponse
     {
         Gate::authorize('update', $jeu);
 
+        $uploadDisk = (string) config('filesystems.uploads', 'public');
+
         $data = $request->safe()->except('image');
-        $newPath = $request->file('image')?->store('jeux', 'public');
+        $newPath = $request->file('image')?->store('jeux', $uploadDisk);
         $oldPath = $jeu->image_path;
 
         try {
@@ -106,13 +108,13 @@ class JeuController extends Controller
             ]);
         } catch (Throwable $exception) {
             if ($newPath) {
-                Storage::disk('public')->delete($newPath);
+                Storage::disk($uploadDisk)->delete($newPath);
             }
             throw $exception;
         }
 
         if ($newPath && $oldPath) {
-            Storage::disk('public')->delete($oldPath);
+            Storage::disk($uploadDisk)->delete($oldPath);
         }
 
         return redirect()->route('jeux.show', $jeu)
@@ -125,6 +127,13 @@ class JeuController extends Controller
     public function destroy(Jeu $jeu): RedirectResponse
     {
         Gate::authorize('delete', $jeu);
+
+        $uploadDisk = (string) config('filesystems.uploads', 'public');
+
+        if ($jeu->image_path !== null) {
+            Storage::disk($uploadDisk)->delete($jeu->image_path);
+        }
+
         $jeu->delete();
 
         return redirect()->route('jeux.index')
