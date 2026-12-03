@@ -1,0 +1,131 @@
+
+
+:root {
+    --couleur-principale: #2f5d8a;
+    --couleur-principale-foncee: #234a6f;
+    --couleur-fond: #f4f6f9;
+    --couleur-surface: #ffffff;
+    --couleur-texte: #1f2933;
+    --couleur-texte-doux: #5f6b7a;
+    --couleur-bordure: #dde3ea;
+    --couleur-erreur: #b42318;
+    --rayon: 8px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--couleur-texte);
+    background: var(--couleur-fond);
+}
+
+a {
+    color: var(--couleur-principale);
+}
+
+:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 2px;
+}
+
+/* barre de navigation */
+#app nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: 0.9rem 1.5rem;
+    background: var(--couleur-principale);
+}
+
+#app nav a {
+    color: #fff;
+}
+
+#app nav a:hover {
+    color: #dbe8f5;
+}
+
+/* lien de page */
+#app nav a.router-link-exact-active {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+#app > *:not(nav) {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+}
+
+#app h1,
+#app h2 {
+    line-height: 1.25;
+    margin: 0 0 1rem;
+}
+
+/* cartes jeux */
+#app ul {
+    display: grid;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#app li {
+    background: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 1rem 1.25rem;
+}
+
+#app li a {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#app li a:hover {
+    text-decoration: underline;
+}
+
+/* page de details */
+#app img {
+    max-width: 260px;
+    height: auto;
+    border-radius: var(--rayon);
+    border: 1px solid var(--couleur-bordure);
+}
+
+/* etats */
+#app p {
+    margin: 0 0 1rem;
+}
+
+[role="alert"] {
+    padding: 0.75rem 1rem;
+    color: var(--couleur-erreur);
+    background: #fdecea;
+    border: 1px solid #f5c2bd;
+    border-radius: var(--rayon);
+}
+
+/* petits ecrans */
+@media (max-width: 600px) {
+    #app nav {
+        padding: 0.8rem 1rem;
+    }
+
+    #app > *:not(nav) {
+        margin: 1.25rem auto;
+    }
+}
