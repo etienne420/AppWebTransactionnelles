@@ -10,8 +10,11 @@
 <p>{{ $jeu->description ?? __('interface.no_description') }}</p>
 
 @if ($jeu->image_path)
-    <img src="{{ asset('storage/'.$jeu->image_path) }}"
-         alt="{{ $jeu->titre }}">
+    <img
+        src="{{ Storage::disk(config('filesystems.uploads'))->url($jeu->image_path) }}"
+        alt="Illustration du jeu {{ $jeu->titre }}"
+        width="640"
+    >
 @endif
 
 @auth
