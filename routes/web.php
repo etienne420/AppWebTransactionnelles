@@ -57,3 +57,6 @@ Route::middleware(['auth', EnsureManager::class])->group(function () {
     Route::get('/administration', [AdministrationController::class, 'index'])
         ->name('admin.index');
 });
+Route::view('/app/{path?}', 'spa')
+    ->where('path', '.*')
+    ->name('spa');
